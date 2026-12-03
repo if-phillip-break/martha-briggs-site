@@ -8,13 +8,14 @@
       <div style="display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-start">
         <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 4px">
           <p style="margin: 0; font-family: 'Libre Caslon Text', serif; font-size: 22px; line-height: 1.3">The Martha Briggs Educational Club, Inc.</p>
-          <p style="margin: 4px 0; display: flex; align-items: center; gap: 12px; font-size: 16px; color: #5E554D"><img src="images/ncnw-logo.png" alt="NCNW" style="height: 22px; width: auto; display: block">Proud affiliate of the National Council of Negro Women</p>
+          <p style="margin: 4px 0; display: flex; align-items: center; gap: 12px; font-size: 16px; color: #5E554D"><a href="https://www.nacwc1896.org/" aria-hidden="true" tabindex="-1" style="flex: 0 0 auto; display: block"><img src="images/nacwc-seal.jpg" alt="" style="height: 40px; width: 40px; border-radius: 50%; display: block"></a><span>Proud affiliate of the <a href="https://www.nacwc1896.org/">National Association of Colored Women's Clubs</a></span></p>
           <p style="margin: 0; font-size: 16px; color: #5E554D">{{ c.mailing_address }}, {{ c.city }}</p>
         </div>
         <div style="flex: 1 1 240px; display: flex; flex-direction: column">
           <a href="mailto:{{ c.email }}" style="font-size: 17px; min-height: 48px; display: inline-flex; align-items: center; overflow-wrap: anywhere">{{ c.email }}</a>
 {%- if c.facebook_url != "" and c.facebook_url %}
-          <a href="{{ c.facebook_url }}" style="font-size: 17px; min-height: 48px; display: inline-flex; align-items: center">Facebook</a>
+          <a class="fb-btn" href="{{ c.facebook_url }}">{% include facebook-icon.html %}Follow us on Facebook</a>
+          <span style="font-size: 14px; color: #5E554D; margin-top: 6px">Meeting changes, events and club news are posted there first.</span>
 {%- endif %}
         </div>
       </div>

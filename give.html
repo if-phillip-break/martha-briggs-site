@@ -30,7 +30,6 @@ nav: give
         <path d="M100 82 V140"></path>
       </svg>
       <div class="wrap" style="display: flex; flex-direction: column; gap: 24px; position: relative">
-        <p class="pg-1" style="margin: 0; font-size: 14px; font-weight: 600; color: #D4B062">Give</p>
         <h1 class="pg-2" style="margin: 0; font-family: 'Libre Caslon Display', serif; font-weight: 400; font-size: clamp(44px, 7vw, 104px); line-height: 1.02; letter-spacing: -0.01em; max-width: 1000px">Support the scholarship fund</h1>
         <span class="pg-rule" aria-hidden="true" style="display: block; width: 96px; height: 1px; background: #D4B062"></span>
         <p class="pg-3" style="margin: 0; max-width: 600px; font-size: 20px">Every gift goes to scholarships for local students.</p>
@@ -41,7 +40,7 @@ nav: give
       <div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px">
         <div data-tilt style="display: flex; flex-direction: column; gap: 12px; border-top: 1px solid #1F1A17; padding-top: 20px">
           <h2 class="h3" style="margin: 0; font-family: 'Libre Caslon Text', serif; font-weight: 400; line-height: 1.25">By check</h2>
-          <p style="margin: 0">Payable to {{ club.giving.check_payee }}, mailed to {{ club.contact.mailing_address }}.</p>
+          <p style="margin: 0">Payable to {{ club.giving.check_payee }}, mailed to {{ club.contact.mailing_address }}, {{ club.contact.city }}.</p>
         </div>
         <div data-tilt style="display: flex; flex-direction: column; gap: 12px; border-top: 1px solid #1F1A17; padding-top: 20px">
           <h2 class="h3" style="margin: 0; font-family: 'Libre Caslon Text', serif; font-weight: 400; line-height: 1.25">Sponsor a scholarship</h2>

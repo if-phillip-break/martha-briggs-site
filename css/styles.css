@@ -88,3 +88,25 @@ button:disabled{opacity:.45;cursor:default}
 .reveal{animation:rvRise linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
 }
 }
+/* Very narrow phones (320–380px): shrink the header so the logo, Apply and Menu fit on one row */
+@media (max-width:380px){
+header.hdr-in .wrap{gap:10px !important}
+header.hdr-in .wrap>a{gap:10px !important}
+header.hdr-in .wrap>a img{width:44px !important;height:44px !important;flex-basis:44px !important}
+header.hdr-in .wrap>a span{font-size:15px !important}
+header.hdr-in .navmenu{gap:6px !important}
+header.hdr-in .navmenu>*{padding:0 12px !important;font-size:15px !important}
+}
+/* Source lists: bigger tap areas for the links without changing the layout */
+.src a{display:inline-block;padding:10px 0;margin:-10px 0}
+@media (max-width:440px){header.hdr-in .hdr-inc{display:none}}
+/* Facebook: button, header icon and the "Stay up to date" band above the footer */
+.fb-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;box-sizing:border-box;border-radius:2px;background:#4F246E;color:#F7F2E9 !important;text-decoration:none !important;font-weight:600;font-size:17px;align-self:flex-start;transition:background .2s,transform .2s}
+.fb-btn:hover{background:#3A1A51;transform:translateY(-1px)}
+.fb-btn .fb-ico{flex:0 0 auto}
+.fb-btn-lg{min-height:56px;padding:0 26px;font-size:18px}
+.hdr-fb,.navlinks .hdr-fb{display:inline-flex;align-items:center;justify-content:center;flex:0 0 40px;width:40px;height:40px;padding:0;box-sizing:border-box;border-radius:50%;color:#4F246E;border:1px solid #D9CDB8;text-decoration:none;line-height:0;transition:background .2s,color .2s,border-color .2s}
+.hdr-fb .fb-ico{width:18px;height:18px;display:block}
+.navlinks a.hdr-fb{background-image:none}
+.hdr-fb:hover,.navlinks a.hdr-fb:hover{background:#4F246E;color:#F7F2E9 !important;border-color:#4F246E}
+@media (max-width:899px){@media (prefers-reduced-motion: reduce){.fb-btn,.hdr-fb{transition:none}.fb-btn:hover{transform:none}}

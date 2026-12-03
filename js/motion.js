@@ -346,5 +346,74 @@
     cap.addEventListener('animationend', function (e) { if (e.animationName === 'mxToss') cap.classList.remove('mx-toss'); });
   });
 
+  /* ---------- Carney House: header house and figure stages move with scroll ---------- */
+  var chHero = $('.ch-hero');
+  if (chHero && !reduce) {
+    var chHouse = $('.ch-house', chHero), chTitle = $('.ch-title', chHero), chGlow = $('.ch-glow', chHero);
+    scrollHooks.push(function () {
+      var h = chHero.offsetHeight, p = clamp(window.scrollY / h, 0, 1);
+      // The house grows and sinks slowly as you leave; the title lifts away and fades; the glow swells.
+      chHouse.style.scale = (1 + p * .14).toFixed(4);
+      chTitle.style.translate = '0 ' + (p * h * -.18).toFixed(1) + 'px';
+      chTitle.style.opacity = (1 - p * 1.6).toFixed(3);
+      if (chGlow) chGlow.style.scale = (1 + p * .25).toFixed(4);
+    });
+  }
+  if (!reduce) {
+    $$('.ch-stage, .ab-stage').forEach(function (stage, i) {
+      var img = $('img', stage), arch = $('.ch-arch, .ab-arch', stage), dir = i % 2 ? 1 : -1;
+      scrollHooks.push(function () {
+        var r = stage.getBoundingClientRect(), vh = window.innerHeight;
+        if (r.bottom < -100 || r.top > vh + 100) return;
+        // p runs from -1 (stage entering at the bottom) to 1 (leaving at the top).
+        var p = clamp(((vh - r.top) / (vh + r.height)) * 2 - 1, -1, 1);
+        img.style.translate = (dir * p * 10).toFixed(1) + 'px ' + (p * -34).toFixed(1) + 'px';
+        img.style.scale = (1.06 - Math.abs(p) * .08).toFixed(4);
+        arch.style.translate = '0 ' + (p * 22).toFixed(1) + 'px';
+      });
+    });
+  }
+
+  /* ---------- About: group photo ----------
+     Its appearance follows the scroll: it fades and rises in as the section comes up the screen,
+     and back out if you scroll away. Values glide toward the scroll position rather than jumping,
+     so it is smooth, and on every page load it starts from nothing and fades in. */
+  var group = $('.ab-group');
+  if (group && !reduce) {
+    var gImg = $('.ab-group-fig img', group), gGlow = $('.ab-group-glow', group),
+        gRays = $('.ab-group-rays', group), gCap = $('.ab-group-cap', group), gIntro = $('.ab-intro', group);
+    var gCur = 0, gTarget = 0, gDrift = 0, gRun = false;
+    var gPaint = function () {
+      var e = gCur, k = 1 - e, ease = 1 - k * k * k;
+      gImg.style.opacity = clamp(e * 1.4, 0, 1).toFixed(3);
+      gImg.style.translate = '0 ' + (k * 70 + gDrift).toFixed(1) + 'px';
+      gImg.style.scale = (.94 + .06 * ease).toFixed(4);
+      gImg.style.filter = 'drop-shadow(0 24px 36px rgba(31,26,23,' + (.18 * e).toFixed(3) + ')) blur(' + (k * 6).toFixed(2) + 'px)';
+      gGlow.style.opacity = ease.toFixed(3);
+      gGlow.style.scale = (.6 + .4 * ease).toFixed(4);
+      gRays.style.opacity = ease.toFixed(3);
+      gRays.style.scale = (.65 + .35 * ease).toFixed(4);
+      gCap.style.opacity = clamp((e - .6) / .4, 0, 1).toFixed(3);
+    };
+    var gTick = function () {
+      gCur += (gTarget - gCur) * .07;
+      if (Math.abs(gTarget - gCur) < .0015) { gCur = gTarget; gRun = false; }
+      gPaint();
+      if (gRun) requestAnimationFrame(gTick);
+    };
+    gPaint();
+    scrollHooks.push(function () {
+      var r = group.getBoundingClientRect(), vh = window.innerHeight;
+      // 0 while the section is below the screen; 1 once its top is a third of the way up.
+      gTarget = clamp((vh - r.top) / (vh * .33), 0, 1);
+      // a gentle drift while it is on screen
+      var p = clamp(((vh - r.top) / (vh + r.height)) * 2 - 1, -1, 1);
+      gDrift = p * -18;
+      // the heading lifts away and fades as you scroll down past it, like the other page headers
+      if (gIntro) { var ip = clamp(window.scrollY / Math.max(1, group.offsetHeight * .6), 0, 1); gIntro.style.translate = '0 ' + (ip * -50).toFixed(1) + 'px'; gIntro.style.opacity = (1 - ip * 1.1).toFixed(3); }
+      if (!gRun) { gRun = true; requestAnimationFrame(gTick); }
+    });
+  }
+
   onScroll();
 })();

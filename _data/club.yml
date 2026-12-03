@@ -24,12 +24,12 @@ contact:
   email: "marthabriggsec@gmail.com"
 
   # Street address or P.O. box only. The city is added after it.
-  mailing_address: "[MAILING ADDRESS]"
-  city: "New Bedford, Massachusetts"
+  mailing_address: "128 Mill Street"
+  city: "New Bedford, Massachusetts 02740"
 
   # Paste the full link to the club's Facebook page, starting with https://
   # While this is empty, the Facebook links on the site are hidden.
-  facebook_url: ""
+  facebook_url: "https://www.facebook.com/MarthaBriggsClub/"
 
 
 # ---------------------------------------------------------------------
@@ -75,8 +75,8 @@ scholarships:
 membership:
   meeting_time: "11:00 AM, first Saturday of each month"
   season: "September through June"
-  # Where meetings are held, e.g. "Mostly the clubrooms, 123 Main Street"
-  meeting_place: "Mostly the clubrooms, [ADDRESS]"
+  # Where meetings are held
+  meeting_place: "The Sgt. William H. Carney House, 128 Mill Street, New Bedford"
   # Who may join and any dues. A sentence or two is plenty.
   how_to_join: "[HOW TO JOIN, e.g. who may join and any dues]"
 
