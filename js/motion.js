@@ -65,7 +65,7 @@
   if (!reduce && 'IntersectionObserver' in window) {
     var targets = $$('main h2, main li, main dl > div, main dl > dt, main dl > dd, main figure, main [data-reveal], footer .wrap > div > div')
       .filter(function (el) {
-        return !el.closest('.panel, [class*="pg-"], .mx-marquee, .mx-journey, #site-menu, .mx-cal, .mx-hrow') &&
+        return !el.closest('.panel, [class*="pg-"], .mx-marquee, .mx-journey, #site-menu, .mx-cal, .mx-hrow, .foot-meta') &&
           el.getBoundingClientRect().top > window.innerHeight * .92;
       });
     var rio = new IntersectionObserver(function (entries) {
@@ -73,6 +73,13 @@
         if (e.isIntersecting) { e.target.classList.add('mx-in'); rio.unobserve(e.target); }
       });
     }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+    var atEnd = function () {
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        targets.forEach(function (el) { el.classList.add('mx-in'); });
+        window.removeEventListener('scroll', atEnd);
+      }
+    };
+    window.addEventListener('scroll', atEnd, { passive: true });
     targets.forEach(function (el) {
       var sibs = Array.prototype.filter.call(el.parentNode.children, function (s) { return targets.indexOf(s) > -1; });
       el.style.setProperty('--d', (Math.min(sibs.indexOf(el), 6) * .08) + 's');

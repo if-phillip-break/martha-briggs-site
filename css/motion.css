@@ -382,9 +382,18 @@ header.hdr-in a:hover img{transform:rotate(-12deg) scale(1.06)}
 /* Focus ring that shows on the purple scholarships panel. */
 .sc a:focus-visible{outline:3px solid var(--mx-gold-l);outline-offset:4px}
 /* Footer switch to pause the looping decorations. */
-.mx-motion-btn{min-height:44px;padding:0 14px;background:transparent;border:1px solid var(--mx-muted);border-radius:2px;color:var(--mx-ink);font:inherit;font-size:14px;cursor:pointer}
-.mx-motion-btn:hover{border-color:var(--mx-plum);color:var(--mx-plum)}
+.mx-motion-btn{position:relative;width:44px;height:44px;flex:0 0 44px;display:inline-flex;align-items:center;justify-content:center;padding:0;
+  background:transparent;border:1px solid var(--mx-muted);border-radius:50%;color:var(--mx-ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.mx-motion-btn:hover,.mx-motion-btn:focus-visible{background:var(--mx-plum);border-color:var(--mx-plum);color:var(--mx-cream)}
 .mx-motion-btn[hidden]{display:none}
+.mx-motion-btn .mx-ico-play{display:none}
+.mx-motion-btn[aria-pressed="true"] .mx-ico-pause{display:none}
+.mx-motion-btn[aria-pressed="true"] .mx-ico-play{display:block}
+.mx-tip{position:absolute;right:0;bottom:calc(100% + 10px);width:max-content;max-width:min(260px,80vw);padding:8px 12px;border-radius:4px;
+  background:var(--mx-ink);color:var(--mx-cream);font-size:13px;line-height:1.4;text-align:left;pointer-events:none;
+  opacity:0;translate:0 4px;transition:opacity .2s,translate .2s;z-index:5}
+.mx-tip::after{content:"";position:absolute;right:16px;top:100%;border:6px solid transparent;border-top-color:var(--mx-ink)}
+.mx-motion-btn:hover .mx-tip,.mx-motion-btn:focus-visible .mx-tip{opacity:1;translate:0 0}
 .mx-still .mx-ring,.mx-still .mx-glow,.mx-still .mx-countdown::before,.mx-still .cue,
 .mx-still .ab-rays,.mx-still .ab-group-rays,.mx-still .sc-rays,
 .mx-still .mx-tassel,.mx-still .mx-flip,.mx-still .mx-ray,.mx-still .mx-steam path,.mx-still .mx-cal .d.meet::after{animation-play-state:paused !important}

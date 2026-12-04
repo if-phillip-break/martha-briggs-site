@@ -48,7 +48,10 @@
   var sync = function () {
     var still = root.classList.contains("mx-still");
     btn.setAttribute("aria-pressed", still ? "true" : "false");
-    btn.textContent = still ? "Play animations" : "Pause animations";
+    btn.setAttribute("aria-label", still ? "Play animations" : "Pause animations");
+    btn.querySelector(".mx-tip").textContent = still
+      ? "Play animations: turns the moving decorations back on"
+      : "Pause animations: stops the moving decorations on every page";
   };
   btn.hidden = false;
   sync();
