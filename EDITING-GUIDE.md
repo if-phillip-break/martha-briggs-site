@@ -104,7 +104,7 @@ These are lists. Each item is on its own line, starting with a dash and a space:
 
 ### Change other wording on a page
 
-Each page has its own file: `index.html` (home), `about.html`, `scholarships.html`, `apply.html`, `events.html`, `membership.html`, `give.html`, `contact.html` and `martha-briggs.html`.
+Each page has its own file: `index.html` (home), `about.html`, `scholarships.html`, `apply.html`, `events.html`, `membership.html`, `give.html`, `contact.html`, `martha-briggs.html` and `carney-house.html`.
 
 1. Open the page file and click the pencil icon.
 2. Use your browser's Find (**Ctrl+F**, or **Cmd+F** on a Mac) to locate the sentence.

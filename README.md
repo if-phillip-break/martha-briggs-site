@@ -2,7 +2,7 @@
 
 The website of the Martha Briggs Educational Club, Inc. of New Bedford, Massachusetts. It's hosted on GitHub Pages.
 
-**Club members updating the site: read [EDITING-GUIDE.md](EDITING-GUIDE.md).** Everyday changes go in [`_data/club.yml`](_data/club.yml).
+**Club members updating the site: read [EDITING-GUIDE.md](EDITING-GUIDE.md).** Ownership, the web address, costs and passing the site on to new officers: [HANDOFF-GUIDE.md](HANDOFF-GUIDE.md). Everyday changes go in [`_data/club.yml`](_data/club.yml).
 
 ## How it's built
 
