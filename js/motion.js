@@ -5,6 +5,8 @@
   var root = document.documentElement;
   root.classList.add('js');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Phones and tablets: skip scroll-linked drift and blur filters (iPhone Safari draws streaks with them).
+  var lite = window.matchMedia('(max-width: 899px), (hover: none)').matches;
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
@@ -211,7 +213,11 @@
   $$('.mx-journey').forEach(function (j) {
     var line = $('.mx-jline', j), trav = $('.mx-traveler', j), scroller = $('.mx-jscroll', j);
     var stops = $$('.mx-stop', j), panels = $$('.mx-jpanel', j);
-    var VW = 1000, VH = 300, N = 600, L = line.getTotalLength(), cur = 0, anim = 0, auto = true;
+    var VW = 1000, VH = 300, N = 600, L = line.getTotalLength(), cur = 0, anim = 0, auto = true, follow = true;
+    // Once the visitor touches or scrolls the map, stop steering it so they can look around freely.
+    ['pointerdown', 'touchstart', 'wheel'].forEach(function (ev) {
+      scroller.addEventListener(ev, function () { follow = false; }, { passive: true });
+    });
     // Sample the route once. The gold line and the travelling dot are both drawn from these
     // points, so the line always ends exactly where the dot (and the selected stop) is.
     var pts = [];
@@ -244,7 +250,7 @@
       trav.style.left = (pt.x / VW * 100) + '%';
       trav.style.top = (pt.y / VH * 100) + '%';
       // On narrow screens the map scrolls sideways: keep the travelling dot in view.
-      if (scroller.scrollWidth > scroller.clientWidth + 1) {
+      if (follow && scroller.scrollWidth > scroller.clientWidth + 1) {
         scroller.scrollLeft = pt.x / VW * scroller.scrollWidth - scroller.clientWidth / 2;
       }
       var lastLit = 0;
@@ -257,14 +263,14 @@
       anim = requestAnimationFrame(function step(t) {
         if (t0 === null) t0 = t;
         var k = clamp((t - t0) / dur, 0, 1);
-        setP(from + (target - from) * easeInOut(k));
+        setP(from + (target - from) * k); // steady speed the whole way
         if (k < 1) anim = requestAnimationFrame(step);
       });
     };
     stops.forEach(function (s, k) {
       s.addEventListener('click', function () {
         auto = false; select(k);
-        if (reduce) setP(Math.max(cur, s._f)); else go(s._f, 500 + Math.abs(s._f - cur) * 1800);
+        if (reduce) setP(Math.max(cur, s._f)); else go(s._f, 300 + Math.abs(s._f - cur) * 6500);
       });
       s.addEventListener('keydown', function (e) {
         var n = e.key === 'ArrowRight' ? k + 1 : e.key === 'ArrowLeft' ? k - 1 : -1;
@@ -369,7 +375,7 @@
     });
   }
   if (!reduce) {
-    $$('.ch-stage, .ab-stage').forEach(function (stage, i) {
+    if (!lite) $('.ch-stage, .ab-stage').forEach(function (stage, i) {
       var img = $('img', stage), arch = $('.ch-arch, .ab-arch', stage), dir = i % 2 ? 1 : -1;
       scrollHooks.push(function () {
         var r = stage.getBoundingClientRect(), vh = window.innerHeight;
@@ -397,7 +403,7 @@
       gImg.style.opacity = clamp(e * 1.4, 0, 1).toFixed(3);
       gImg.style.translate = '0 ' + (k * 70 + gDrift).toFixed(1) + 'px';
       gImg.style.scale = (.94 + .06 * ease).toFixed(4);
-      gImg.style.filter = 'drop-shadow(0 24px 36px rgba(31,26,23,' + (.18 * e).toFixed(3) + ')) blur(' + (k * 6).toFixed(2) + 'px)';
+      if (!lite) gImg.style.filter = 'drop-shadow(0 24px 36px rgba(31,26,23,' + (.18 * e).toFixed(3) + ')) blur(' + (k * 6).toFixed(2) + 'px)';
       gGlow.style.opacity = ease.toFixed(3);
       gGlow.style.scale = (.6 + .4 * ease).toFixed(4);
       gRays.style.opacity = ease.toFixed(3);

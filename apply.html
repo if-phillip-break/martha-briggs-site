@@ -14,7 +14,7 @@ description: "How to apply for a Martha Briggs Educational Club scholarship: dow
       <div class="wrap" style="display: flex; flex-direction: column; gap: 56px">
         <div style="display: flex; flex-direction: column; gap: 16px">
           <h1 class="h1 pg-in" style="margin: 0; font-family: 'Libre Caslon Display', serif; font-weight: 400; line-height: 1.05; letter-spacing: -0.01em; color: #4F246E">How to apply</h1>
-          <p class="pg-2" style="margin: 0; font-size: 18px">Applications due <strong style="color: #7A5C1A">{{ club.scholarships.deadline }}</strong><span class="mx-countdown" data-deadline="{{ club.scholarships.deadline_date }}" hidden></span></p>
+          <div class="mx-due pg-2"><span class="mx-due-l">Applications due</span><strong class="mx-due-d">{{ club.scholarships.deadline }}</strong><span class="mx-countdown" data-deadline="{{ club.scholarships.deadline_date }}" hidden></span></div>
           <p class="pg-2" style="margin: 0; font-size: 16px; color: #5E554D">New here? Read about <a href="scholarships.html" style="font-weight: 600">the award and who can apply</a>.</p>
         </div>
         <ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px">

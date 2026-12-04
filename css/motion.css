@@ -189,7 +189,6 @@ header.hdr-in a:hover img{transform:rotate(-12deg) scale(1.06)}
 @keyframes mxBlink{0%,100%{opacity:1}50%{opacity:.25}}
 @keyframes mxPing{0%{opacity:.9;transform:scale(.9)}100%{opacity:0;transform:scale(1.5)}}
 @keyframes mxInk{from{color:transparent;-webkit-text-stroke:1px var(--mx-plum)}60%{color:transparent;-webkit-text-stroke:1px var(--mx-plum)}to{color:var(--mx-plum);-webkit-text-stroke:0 transparent}}
-.mx-step.mx-in .mx-num{animation:mxInk 1.8s ease-out calc(var(--d,0s) + .2s) both}
 
 /* ---------- Reduced motion: everything holds still, nothing is hidden ---------- */
 @media (prefers-reduced-motion: reduce){
@@ -328,11 +327,11 @@ header.hdr-in a:hover img{transform:rotate(-12deg) scale(1.06)}
 .ab-group{position:relative;overflow:hidden;isolation:isolate;margin-bottom:24px;padding-top:clamp(64px,9vh,104px);padding-bottom:32px;
   background:radial-gradient(120% 90% at 50% 100%,#F3EADB 0%,var(--mx-sand) 55%,#E4D8C2 100%);border-bottom:1px solid var(--mx-line)}
 .ab-intro{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center;margin-bottom:clamp(28px,4vw,48px);will-change:translate,opacity}
-.ab-group-glow,.ab-group-rays{position:absolute;left:50%;bottom:-30%;aspect-ratio:1;translate:-50% 0;border-radius:50%;z-index:-1;pointer-events:none}
+.ab-group-glow,.ab-group-rays{position:absolute;left:50%;top:62%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;z-index:-1;pointer-events:none}
 .ab-group-glow{width:min(140vw,1500px);background:radial-gradient(closest-side,rgba(212,176,98,.55),rgba(212,176,98,.18) 45%,rgba(212,176,98,0) 72%)}
 .ab-group-rays{width:min(160vw,1700px);background:repeating-conic-gradient(from 0deg,rgba(184,137,43,.1) 0deg 4deg,rgba(184,137,43,0) 4deg 15deg);
   -webkit-mask-image:radial-gradient(closest-side,#000 30%,transparent 72%);mask-image:radial-gradient(closest-side,#000 30%,transparent 72%);animation:chSpin 140s linear infinite}
-.ab-group-fig{margin:0 auto;max-width:1080px;display:flex;flex-direction:column;align-items:center;gap:20px}
+.ab-group-fig{position:relative;isolation:isolate;margin:0 auto;max-width:1080px;display:flex;flex-direction:column;align-items:center;gap:20px}
 .ab-group-fig img{display:block;width:100%;height:auto;transform-origin:50% 100%;will-change:translate,scale;filter:drop-shadow(0 24px 36px rgba(31,26,23,.18))}
 .ab-group-cap{margin:0;max-width:640px;text-align:center;font-size:15px;color:var(--mx-muted)}
 @media (prefers-reduced-motion: reduce){.ab-group-rays{animation:none}}
@@ -401,3 +400,38 @@ header.hdr-in a:hover img{transform:rotate(-12deg) scale(1.06)}
 .mx-still .mx-mtrack{animation:none;flex-wrap:wrap;width:auto;justify-content:center}
 .mx-still .mx-mtrack ul[aria-hidden]{display:none}
 .mx-still .mx-mtrack ul{flex-wrap:wrap;justify-content:center;row-gap:8px}
+
+/* ---------- Phones and tablets ---------- */
+/* No blur or drop-shadow filters on the hero pictures (iPhone Safari draws a pink streak with them). */
+@media (max-width:899px),(hover:none){
+  .ch-house img,.ab-media img,.ab-group-fig img{filter:none}
+}
+@media (max-width:899px) and (prefers-reduced-motion:no-preference),(hover:none) and (prefers-reduced-motion:no-preference){
+  .ch-house img{animation-name:chBuildLite}
+  .por,.pg-img{animation-name:porInLite}
+}
+@keyframes chBuildLite{0%{opacity:0;transform:translateY(12%) scale(.94)}100%{opacity:1;transform:none}}
+@keyframes porInLite{from{opacity:0;transform:translateY(5%) scale(1.04)}to{opacity:1;transform:none}}
+/* History cards: halo centred behind the picture. */
+@media (max-width:760px){
+  .ab-rays{bottom:auto;top:58%;translate:-50% -50%;width:135%}
+}
+/* Deadline, grouped as one block. */
+.mx-due{display:inline-flex;flex-direction:column;align-items:flex-start;gap:4px;align-self:flex-start;padding:14px 20px;background:#FFFDF8;border:1px solid var(--mx-line);border-left:3px solid var(--mx-gold);border-radius:2px}
+.mx-due-l{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mx-muted)}
+.mx-due-d{font-family:'Libre Caslon Text',serif;font-weight:400;font-size:clamp(20px,2.4vw,24px);line-height:1.25;color:#7A5C1A}
+.mx-due .mx-countdown{margin-left:0}
+@media (max-width:600px){
+  dd .mx-countdown:not([hidden]){display:flex;margin:6px 0 0}
+  .sc-due{flex-direction:column;gap:2px}
+  .sc-due .mx-countdown{margin-left:0}
+}
+/* Home hero on phones: "Martha" and "Briggs" stacked above her portrait. */
+@media (max-width:899px){
+  .p1-por{height:68% !important}
+  .p1-r{bottom:auto !important;top:calc(6% + 23vw) !important}
+}
+/* Phone menu: Martha Briggs and the Carney House sit under About. */
+.menu-sub{list-style:none;margin:0 0 12px 4px;padding:0 0 0 16px;border-left:2px solid var(--mx-gold)}
+.menu-sub a{display:flex;align-items:center;min-height:44px;text-decoration:none;color:var(--mx-muted);font-size:19px}
+.menu-sub a:hover{color:var(--mx-plum)}
