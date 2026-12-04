@@ -44,15 +44,12 @@ scholarships:
   eligibility: "[ELIGIBILITY]"
 
   # The deadline as visitors should read it, e.g. "Friday, April 16, 2027"
-  deadline: "[DEADLINE]"
+  deadline: "Thursday, April 15, 2027"
 
   # OPTIONAL: the same deadline written as YEAR-MONTH-DAY, e.g. "2027-04-16".
   # When filled in, a live "days left" countdown appears next to the deadline.
   # Leave it as "" for no countdown.
-  deadline_date: ""
-
-  # Roughly how many scholarships are given each year (a number, no quotes).
-  awards_per_year: 10
+  deadline_date: "2027-04-15"
 
   # The application form. First upload the PDF into the "files" folder,
   # then type its name here, e.g. "files/application-2027.pdf".

@@ -30,7 +30,6 @@ content:
           - { name: eligibility, label: Who can apply, type: string }
           - { name: deadline, label: Deadline (as visitors read it), type: string, description: 'For example: "Friday, April 16, 2027"' }
           - { name: deadline_date, label: Deadline date for the countdown, type: date, description: "Optional. Shows a live days-left countdown. Leave empty for none.", options: { format: "yyyy-MM-dd" } }
-          - { name: awards_per_year, label: Scholarships given each year (about), type: number }
           - { name: application_pdf, label: Application form (PDF), type: file, description: "Upload the PDF. While empty, the download buttons ask people to email the club." }
           - { name: checklist, label: What to include (checklist), type: string, list: true }
 
