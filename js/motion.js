@@ -168,6 +168,7 @@
     size();
     for (var i = 0; i < 80; i++) parts.push(make(true));
     var frame = function () {
+      if (document.documentElement.classList.contains("mx-still")) { raf = 0; return; }
       ctx.clearRect(0, 0, w, h);
       parts.forEach(function (p, i) {
         p.a += p.s; p.x += p.vx + Math.sin(p.a) * .18; p.y += p.vy;
@@ -183,6 +184,7 @@
       if (live && !raf) raf = requestAnimationFrame(frame);
     }).observe(cv);
     window.addEventListener('resize', size);
+    window.addEventListener('mx-motion', function () { if (live && !raf) raf = requestAnimationFrame(frame); });
   });
 
   /* ---------- Martha Briggs: timeline draws as you scroll ---------- */

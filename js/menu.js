@@ -38,3 +38,24 @@
     if (mq.matches) close();
   });
 })();
+
+// "Pause animations" switch in the footer: stops the looping decorations (halos, ribbon, gold dust)
+// and remembers the choice. Hidden when the device already asks for reduced motion.
+(function () {
+  var btn = document.querySelector("[data-motion-toggle]");
+  if (!btn || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var root = document.documentElement;
+  var sync = function () {
+    var still = root.classList.contains("mx-still");
+    btn.setAttribute("aria-pressed", still ? "true" : "false");
+    btn.textContent = still ? "Play animations" : "Pause animations";
+  };
+  btn.hidden = false;
+  sync();
+  btn.addEventListener("click", function () {
+    var still = root.classList.toggle("mx-still");
+    try { localStorage.setItem("mbStill", still ? "1" : "0"); } catch (e) {}
+    sync();
+    window.dispatchEvent(new Event("mx-motion"));
+  });
+})();

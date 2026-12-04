@@ -162,7 +162,7 @@ header.hdr-in a:hover img{transform:rotate(-12deg) scale(1.06)}
 .mx-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:360px;font-size:14px;text-align:center}
 .mx-cal .h{font-weight:600;color:var(--mx-muted);font-size:12px;padding-bottom:4px}
 .mx-cal .d{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;position:relative;color:var(--mx-ink)}
-.mx-cal .d.past{color:#A39888}
+.mx-cal .d.past{color:#776D60}
 .mx-cal .d.meet{color:var(--mx-cream);font-weight:600}
 .mx-cal .d.meet::before{content:"";position:absolute;inset:6%;border-radius:50%;background:var(--mx-plum);z-index:-1;transform:scale(0);transition:transform .7s var(--mx-ease) .5s}
 .mx-cal .d.meet::after{content:"";position:absolute;inset:-6%;border-radius:50%;border:1.5px solid var(--mx-gold);opacity:0}
@@ -363,7 +363,7 @@ header.hdr-in a:hover img{transform:rotate(-12deg) scale(1.06)}
 .sc-card-main:hover,.sc-card-main:focus-visible{background:#DDBD76}
 .sc-name{font-family:'Libre Caslon Text',serif;font-size:23px;line-height:1.2;color:var(--mx-plum)}
 .sc-text{font-size:16px;line-height:1.5;color:#5E554D}
-.sc-go{position:absolute;right:22px;top:50%;translate:0 -50%;font-size:24px;color:var(--mx-gold);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.sc-go{position:absolute;right:22px;top:50%;translate:0 -50%;font-size:24px;color:#7A5C1A;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .sc-card:hover .sc-go,.sc-card:focus-visible .sc-go{transform:translateX(5px)}
 @media (max-width:760px){.sc-cards{grid-template-columns:1fr;gap:12px}.sc-card{padding:18px 52px 18px 18px}.sc-due{border-radius:16px}}
 @supports (animation-timeline: view()){
@@ -377,3 +377,18 @@ header.hdr-in a:hover img{transform:rotate(-12deg) scale(1.06)}
   }
 }
 @media (prefers-reduced-motion: reduce){.sc-rays{animation:none}}
+
+/* ---------- Accessibility ---------- */
+/* Focus ring that shows on the purple scholarships panel. */
+.sc a:focus-visible{outline:3px solid var(--mx-gold-l);outline-offset:4px}
+/* Footer switch to pause the looping decorations. */
+.mx-motion-btn{min-height:44px;padding:0 14px;background:transparent;border:1px solid var(--mx-muted);border-radius:2px;color:var(--mx-ink);font:inherit;font-size:14px;cursor:pointer}
+.mx-motion-btn:hover{border-color:var(--mx-plum);color:var(--mx-plum)}
+.mx-motion-btn[hidden]{display:none}
+.mx-still .mx-ring,.mx-still .mx-glow,.mx-still .mx-countdown::before,.mx-still .cue,
+.mx-still .ab-rays,.mx-still .ab-group-rays,.mx-still .sc-rays,
+.mx-still .mx-tassel,.mx-still .mx-flip,.mx-still .mx-ray,.mx-still .mx-steam path,.mx-still .mx-cal .d.meet::after{animation-play-state:paused !important}
+.mx-still .ch-rays{animation-play-state:running,paused !important}
+.mx-still .mx-mtrack{animation:none;flex-wrap:wrap;width:auto;justify-content:center}
+.mx-still .mx-mtrack ul[aria-hidden]{display:none}
+.mx-still .mx-mtrack ul{flex-wrap:wrap;justify-content:center;row-gap:8px}
