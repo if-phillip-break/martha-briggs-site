@@ -65,16 +65,17 @@ button:disabled{opacity:.45;cursor:default}
 }
 }
 @view-transition{navigation:auto}
+@media (max-width:899px),(hover:none){@view-transition{navigation:none}}
 @media (prefers-reduced-motion: no-preference){
 @keyframes pgRise{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
 @keyframes pgFade{from{opacity:0}to{opacity:1}}
 @keyframes pgDraw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes pgImg{from{opacity:0;transform:translateY(5%) scale(1.04);filter:sepia(.7) brightness(1.35) blur(6px)}to{opacity:1;transform:none;filter:none}}
 @keyframes pgIn{from{opacity:0;transform:translateX(-6%)}to{opacity:1;transform:none}}
-@keyframes vtOut{to{opacity:0;transform:translateY(-12px)}}
-@keyframes vtIn{from{opacity:0;transform:translateY(16px)}}
-::view-transition-old(root){animation:vtOut .3s ease both}
-::view-transition-new(root){animation:vtIn .6s cubic-bezier(.16,.8,.2,1) both}
+@keyframes vtOut{to{opacity:0}}
+@keyframes vtIn{from{opacity:0}}
+::view-transition-old(root){animation:vtOut .25s ease both}
+::view-transition-new(root){animation:vtIn .35s ease both}
 .hdr-in{animation:pgFade .8s ease-out both}
 .pg-1{animation:pgRise 1.2s cubic-bezier(.16,.8,.2,1) .1s both}
 .pg-2{animation:pgRise 1.2s cubic-bezier(.16,.8,.2,1) .25s both}

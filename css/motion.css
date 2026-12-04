@@ -327,7 +327,7 @@ header.hdr-in a:hover img{transform:rotate(-12deg) scale(1.06)}
 .ab-group{position:relative;overflow:hidden;isolation:isolate;margin-bottom:24px;padding-top:clamp(64px,9vh,104px);padding-bottom:32px;
   background:radial-gradient(120% 90% at 50% 100%,#F3EADB 0%,var(--mx-sand) 55%,#E4D8C2 100%);border-bottom:1px solid var(--mx-line)}
 .ab-intro{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center;margin-bottom:clamp(28px,4vw,48px);will-change:translate,opacity}
-.ab-group-glow,.ab-group-rays{position:absolute;left:50%;top:62%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;z-index:-1;pointer-events:none}
+.ab-group-glow,.ab-group-rays{position:absolute;left:50%;top:30%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;z-index:-1;pointer-events:none}
 .ab-group-glow{width:min(140vw,1500px);background:radial-gradient(closest-side,rgba(212,176,98,.55),rgba(212,176,98,.18) 45%,rgba(212,176,98,0) 72%)}
 .ab-group-rays{width:min(160vw,1700px);background:repeating-conic-gradient(from 0deg,rgba(184,137,43,.1) 0deg 4deg,rgba(184,137,43,0) 4deg 15deg);
   -webkit-mask-image:radial-gradient(closest-side,#000 30%,transparent 72%);mask-image:radial-gradient(closest-side,#000 30%,transparent 72%);animation:chSpin 140s linear infinite}

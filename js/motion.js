@@ -375,7 +375,7 @@
     });
   }
   if (!reduce) {
-    if (!lite) $('.ch-stage, .ab-stage').forEach(function (stage, i) {
+    if (!lite) $$('.ch-stage, .ab-stage').forEach(function (stage, i) {
       var img = $('img', stage), arch = $('.ch-arch, .ab-arch', stage), dir = i % 2 ? 1 : -1;
       scrollHooks.push(function () {
         var r = stage.getBoundingClientRect(), vh = window.innerHeight;

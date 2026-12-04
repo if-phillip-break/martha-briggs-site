@@ -40,7 +40,8 @@ nav: give
       <div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px">
         <div data-tilt style="display: flex; flex-direction: column; gap: 12px; border-top: 1px solid #1F1A17; padding-top: 20px">
           <h2 class="h3" style="margin: 0; font-family: 'Libre Caslon Text', serif; font-weight: 400; line-height: 1.25">By check</h2>
-          <p style="margin: 0">Payable to {{ club.giving.check_payee }}, mailed to {{ club.contact.mailing_address }}, {{ club.contact.city }}.</p>
+          <p style="margin: 0">Payable to:</p>
+          <address style="margin: 0; font-style: normal">{{ club.giving.check_payee }}<br>{{ club.contact.mailing_address }}<br>{{ club.contact.city }}</address>
         </div>
         <div data-tilt style="display: flex; flex-direction: column; gap: 12px; border-top: 1px solid #1F1A17; padding-top: 20px">
           <h2 class="h3" style="margin: 0; font-family: 'Libre Caslon Text', serif; font-weight: 400; line-height: 1.25">Online</h2>
