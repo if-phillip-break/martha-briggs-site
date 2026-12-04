@@ -401,8 +401,10 @@
     var gPaint = function () {
       var e = gCur, k = 1 - e, ease = 1 - k * k * k;
       gImg.style.opacity = clamp(e * 1.4, 0, 1).toFixed(3);
-      gImg.style.translate = '0 ' + (k * 70 + gDrift).toFixed(1) + 'px';
-      gImg.style.scale = (.94 + .06 * ease).toFixed(4);
+      if (!lite) {
+        gImg.style.translate = '0 ' + (k * 70 + gDrift).toFixed(1) + 'px';
+        gImg.style.scale = (.94 + .06 * ease).toFixed(4);
+      }
       if (!lite) gImg.style.filter = 'drop-shadow(0 24px 36px rgba(31,26,23,' + (.18 * e).toFixed(3) + ')) blur(' + (k * 6).toFixed(2) + 'px)';
       gGlow.style.opacity = ease.toFixed(3);
       gGlow.style.scale = (.6 + .4 * ease).toFixed(4);

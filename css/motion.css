@@ -406,10 +406,11 @@ header.hdr-in a:hover img{transform:rotate(-12deg) scale(1.06)}
 @media (max-width:899px),(hover:none){
   .ch-house img,.ab-media img,.ab-group-fig img{filter:none}
 }
+/* Phones and tablets: every page-load intro is a pure fade, with no sliding or resizing, so nothing jumps. */
 @media (max-width:899px) and (prefers-reduced-motion:no-preference),(hover:none) and (prefers-reduced-motion:no-preference){
-  .ch-house img{animation-name:chBuildLite}
-  .por,.pg-img{animation-name:porInLite}
+  .pg-1,.pg-2,.pg-3,.pg-4,.pg-in,.mb-rise,.mb-fade,.por,.pg-img,.w1,.w2,.ch-house img,.ch-l1,.ch-l2>span>span{animation-name:liteFade !important;animation-duration:.7s !important}
 }
+@keyframes liteFade{from{opacity:0}to{opacity:1}}
 @keyframes chBuildLite{0%{opacity:0;transform:translateY(12%) scale(.94)}100%{opacity:1;transform:none}}
 @keyframes porInLite{from{opacity:0;transform:translateY(5%) scale(1.04)}to{opacity:1;transform:none}}
 /* History cards: halo centred behind the picture. */
