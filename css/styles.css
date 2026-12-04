@@ -1,7 +1,7 @@
 /* Martha Briggs Educational Club — shared site styles */
 body{margin:0;background:#F7F2E9}
 a{color:#4F246E;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-a:hover{color:#3A1A51;text-decoration-thickness:2px}
+a:hover{color:#4F246E;text-decoration-thickness:2px}
 a:focus-visible,button:focus-visible{outline:2px solid #4F246E;outline-offset:3px}
 .band a:focus-visible{outline-color:#F7F2E9}
 .skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:60;background:#F7F2E9;padding:12px 16px}
@@ -49,17 +49,18 @@ button:disabled{opacity:.45;cursor:default}
 .fade-late{animation:fadeIn 1s ease-out 1.4s both}
 .cue{animation:cue 2.4s cubic-bezier(.6,0,.4,1) 2s infinite}
 @supports (animation-timeline: view()){
-.stack{timeline-scope:--p2,--p3}
-.p2{view-timeline:--p2 block}.p3{view-timeline:--p3 block}
+.stack{timeline-scope:--p3}
+.p3{view-timeline:--p3 block}
 @keyframes recede{to{transform:scale(.9);opacity:.2}}
 @keyframes driftL{to{transform:translateX(-12vw)}}
 @keyframes driftR{to{transform:translateX(12vw)}}
 @keyframes sealIn{from{transform:rotate(-140deg) scale(.5);opacity:0}to{transform:none;opacity:1}}
 @keyframes riseIn{from{opacity:0;transform:translateY(80px)}to{opacity:1;transform:none}}
-.p1-in{animation:recede linear both;animation-timeline:--p2;animation-range:entry 0% entry 100%}
-.p1-l{animation:driftL linear both;animation-timeline:--p2;animation-range:entry 0% entry 100%}
-.p1-r{animation:driftR linear both;animation-timeline:--p2;animation-range:entry 0% entry 100%}
-.p2-in{animation:recede linear both;animation-timeline:--p3;animation-range:entry 0% entry 100%}
+.p1-in{animation:recede linear both;animation-timeline:--p3;animation-range:entry 0% entry 100%}
+.p1-l{animation:driftL linear both;animation-timeline:--p3;animation-range:entry 0% entry 100%}
+.p1-r{animation:driftR linear both;animation-timeline:--p3;animation-range:entry 0% entry 100%}
+.seal-in{animation:sealRise linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+@keyframes sealRise{from{opacity:0;scale:.82;rotate:-25deg}to{opacity:1;scale:1;rotate:0deg}}
 .p3-h{animation:riseIn linear both;animation-timeline:--p3;animation-range:entry 20% cover 50%}
 }
 }
@@ -102,7 +103,7 @@ header.hdr-in .navmenu>*{padding:0 12px !important;font-size:15px !important}
 @media (max-width:440px){header.hdr-in .hdr-inc{display:none}}
 /* Facebook: button, header icon and the "Stay up to date" band above the footer */
 .fb-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;box-sizing:border-box;border-radius:2px;background:#4F246E;color:#F7F2E9 !important;text-decoration:none !important;font-weight:600;font-size:17px;align-self:flex-start;transition:background .2s,transform .2s}
-.fb-btn:hover{background:#3A1A51;transform:translateY(-1px)}
+.fb-btn:hover{background:#4F246E;transform:translateY(-1px)}
 .fb-btn .fb-ico{flex:0 0 auto}
 .fb-btn-lg{min-height:56px;padding:0 26px;font-size:18px}
 .hdr-fb,.navlinks .hdr-fb{display:inline-flex;align-items:center;justify-content:center;flex:0 0 40px;width:40px;height:40px;padding:0;box-sizing:border-box;border-radius:50%;color:#4F246E;border:1px solid #D9CDB8;text-decoration:none;line-height:0;transition:background .2s,color .2s,border-color .2s}

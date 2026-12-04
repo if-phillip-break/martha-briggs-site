@@ -4,7 +4,7 @@
    device for reduced motion.
    ===================================================================== */
 :root{
-  --mx-plum:#4F246E;--mx-plum-d:#3A1A51;--mx-gold:#B8892B;--mx-gold-l:#D4B062;
+  --mx-plum:#4F246E;--mx-plum-d:#4F246E;--mx-gold:#B8892B;--mx-gold-l:#D4B062;
   --mx-cream:#F7F2E9;--mx-sand:#EDE4D3;--mx-line:#D9CDB8;--mx-ink:#1F1A17;--mx-muted:#5E554D;
   --mx-ease:cubic-bezier(.16,.8,.2,1);
 }
@@ -48,7 +48,7 @@ header.hdr-in a:hover img{transform:rotate(-12deg) scale(1.06)}
 /* ---------- Home: seal with turning ring and gold dust ---------- */
 .mx-motes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .mx-sealwrap{position:relative;width:min(54vh,70vw);max-width:560px;aspect-ratio:1;transition:transform .5s var(--mx-ease)}
-.mx-sealwrap .seal{width:100% !important;height:auto;position:relative;z-index:1;filter:drop-shadow(0 20px 40px rgba(20,8,30,.35))}
+.mx-sealwrap .seal{width:100% !important;height:auto;position:relative;z-index:1;filter:drop-shadow(0 20px 40px rgba(31,26,23,.35))}
 .mx-ring{position:absolute;inset:-12%;width:124%;height:124%;animation:mxSpin 60s linear infinite;pointer-events:none}
 .mx-ring text{fill:var(--mx-gold-l);font-family:'Public Sans',sans-serif;font-weight:600;font-size:6.4px;letter-spacing:.5px}
 .mx-glow{position:absolute;inset:-6%;border-radius:50%;background:radial-gradient(circle,rgba(212,176,98,.22),rgba(212,176,98,0) 65%);animation:mxBreathe 6s ease-in-out infinite;pointer-events:none}
@@ -57,6 +57,7 @@ header.hdr-in a:hover img{transform:rotate(-12deg) scale(1.06)}
 .mx-stat{display:flex;flex-direction:column;gap:14px;border-top:1px solid rgba(212,176,98,.45);padding-top:20px}
 .mx-statn{font-family:'Libre Caslon Display',serif;font-size:clamp(64px,7vw,104px);line-height:.9;color:var(--mx-gold-l)}
 .mx-statl{font-size:16px;line-height:1.5;color:#EDE4D3;max-width:280px}
+.mx-stats-light .mx-stat{border-top-color:var(--mx-gold)}.mx-stats-light .mx-statn{color:var(--mx-plum)}.mx-stats-light .mx-statl{color:var(--mx-muted)}
 
 /* ---------- Home: events ribbon ---------- */
 .mx-marquee{overflow:hidden}
@@ -280,7 +281,7 @@ header.hdr-in a:hover img{transform:rotate(-12deg) scale(1.06)}
 .ab-link{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;text-decoration:none;color:var(--mx-ink);
   background:var(--mx-cream);border:1px solid var(--mx-line);border-radius:4px;box-shadow:0 1px 0 rgba(31,26,23,.04),0 18px 40px -24px rgba(31,26,23,.35);
   transition:transform .35s var(--mx-ease),box-shadow .35s var(--mx-ease)}
-.ab-link:hover,.ab-link:focus-visible{color:var(--mx-cream);background:var(--mx-plum);border-color:var(--mx-plum);transform:translateY(-6px);box-shadow:0 30px 60px -28px rgba(58,26,81,.65);text-decoration:none}
+.ab-link:hover,.ab-link:focus-visible{color:var(--mx-cream);background:var(--mx-plum);border-color:var(--mx-plum);transform:translateY(-6px);box-shadow:0 30px 60px -28px rgba(79,36,110,.55);text-decoration:none}
 .ab-link:focus-visible{outline:3px solid var(--mx-gold);outline-offset:4px}
 /* Both pictures are cut-out figures standing in a gold-lined arch; their tops rise above it. */
 .ab-media{position:relative;flex:0 0 auto;height:400px;display:flex;justify-content:center;align-items:flex-end;isolation:isolate;
@@ -295,7 +296,7 @@ header.hdr-in a:hover img{transform:rotate(-12deg) scale(1.06)}
   transform-origin:50% 100%;will-change:translate,scale;filter:drop-shadow(0 16px 22px rgba(31,26,23,.16));transition:transform .6s var(--mx-ease),filter .6s var(--mx-ease)}
 .ab-stage:not(.ab-media-house) img{height:calc(84% + 36px)}
 .ab-media-house img{height:calc(74% + 36px)}
-.ab-link:hover .ab-arch,.ab-link:focus-visible .ab-arch{background:var(--mx-plum-d)}
+.ab-link:hover .ab-arch,.ab-link:focus-visible .ab-arch{background:rgba(247,242,233,.14)}
 .ab-link:hover .ab-media,.ab-link:focus-visible .ab-media{border-color:rgba(247,242,233,.15)}
 .ab-link:hover .ab-rays,.ab-link:focus-visible .ab-rays{animation-duration:30s}
 .ab-link:hover .ab-media img,.ab-link:focus-visible .ab-media img{transform:translateY(-14px) scale(1.07);filter:drop-shadow(0 26px 30px rgba(0,0,0,.4))}
@@ -335,3 +336,44 @@ header.hdr-in a:hover img{transform:rotate(-12deg) scale(1.06)}
 .ab-group-fig img{display:block;width:100%;height:auto;transform-origin:50% 100%;will-change:translate,scale;filter:drop-shadow(0 24px 36px rgba(31,26,23,.18))}
 .ab-group-cap{margin:0;max-width:640px;text-align:center;font-size:15px;color:var(--mx-muted)}
 @media (prefers-reduced-motion: reduce){.ab-group-rays{animation:none}}
+
+/* ---------- Home: scholarships panel ----------
+   Halo behind the heading, the deadline with a live countdown, and the three steps to a scholarship. */
+.sc{position:relative;z-index:3;min-height:var(--ph);overflow:hidden;isolation:isolate;display:flex;align-items:center;box-sizing:border-box;
+  padding:clamp(72px,10vh,112px) 0;background:var(--mx-plum);color:var(--mx-cream)}
+.sc-glow,.sc-rays{position:absolute;left:50%;top:34%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;z-index:-1;pointer-events:none}
+.sc-glow{width:min(120vw,1300px);background:radial-gradient(closest-side,rgba(212,176,98,.26),rgba(212,176,98,.08) 50%,rgba(212,176,98,0) 74%)}
+.sc-rays{width:min(150vw,1600px);background:repeating-conic-gradient(from 0deg,rgba(212,176,98,.13) 0deg 4deg,rgba(184,137,43,0) 4deg 15deg);
+  -webkit-mask-image:radial-gradient(closest-side,#000 22%,transparent 70%);mask-image:radial-gradient(closest-side,#000 22%,transparent 70%);animation:chSpin 160s linear infinite}
+.sc-in{display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px;width:100%}
+.sc-rule{display:block;width:64px;height:1px;background:var(--mx-gold-l)}
+.sc-title{margin:0;max-width:1120px;font-family:'Libre Caslon Display',serif;font-weight:400;font-size:clamp(42px,7vw,100px);line-height:1.02;letter-spacing:-.01em;color:var(--mx-cream)}
+.sc-lead{margin:0;max-width:560px;font-size:clamp(18px,1.6vw,21px);color:#EDE4D3}
+.sc-due{margin:6px 0 0;display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;padding:12px 22px;
+  border:1px solid rgba(212,176,98,.6);border-radius:999px;background:rgba(247,242,233,.08);font-size:16px;color:#EDE4D3}
+.sc-due strong{color:var(--mx-gold-l);font-weight:600}
+.sc-due .mx-countdown{margin-left:4px;color:var(--mx-cream)}
+.sc-cards{margin:18px 0 0;width:100%;max-width:1080px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;text-align:left}
+.sc-card{position:relative;display:flex;flex-direction:column;gap:8px;padding:26px 56px 26px 24px;min-height:48px;text-decoration:none;color:inherit;
+  background:var(--mx-cream);border:1px solid var(--mx-cream);border-top:2px solid var(--mx-gold);border-radius:2px;box-shadow:0 14px 34px rgba(31,26,23,.22);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,background .35s,color .35s}
+.sc-card:hover,.sc-card:focus-visible{transform:translateY(-4px);box-shadow:0 22px 44px rgba(31,26,23,.3);background:#fff}
+.sc-card-main{background:var(--mx-gold-l);border-color:var(--mx-gold-l);border-top-color:var(--mx-cream)}
+.sc-card-main .sc-go{color:var(--mx-plum)}.sc-card-main .sc-text{color:var(--mx-ink)}
+.sc-card-main:hover,.sc-card-main:focus-visible{background:#DDBD76}
+.sc-name{font-family:'Libre Caslon Text',serif;font-size:23px;line-height:1.2;color:var(--mx-plum)}
+.sc-text{font-size:16px;line-height:1.5;color:#5E554D}
+.sc-go{position:absolute;right:22px;top:50%;translate:0 -50%;font-size:24px;color:var(--mx-gold);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.sc-card:hover .sc-go,.sc-card:focus-visible .sc-go{transform:translateX(5px)}
+@media (max-width:760px){.sc-cards{grid-template-columns:1fr;gap:12px}.sc-card{padding:18px 52px 18px 18px}.sc-due{border-radius:16px}}
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference){
+    .sc-card{animation:scStep linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+    .sc-card:nth-child(2){animation-name:scStep2}
+    .sc-card:nth-child(3){animation-name:scStep3}
+    @keyframes scStep{from{opacity:0;translate:0 40px}to{opacity:1;translate:0 0}}
+    @keyframes scStep2{0%,15%{opacity:0;translate:0 40px}to{opacity:1;translate:0 0}}
+    @keyframes scStep3{0%,30%{opacity:0;translate:0 40px}to{opacity:1;translate:0 0}}
+  }
+}
+@media (prefers-reduced-motion: reduce){.sc-rays{animation:none}}

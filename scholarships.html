@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Scholarships — Martha Briggs Educational Club"
-description: "Scholarships for New Bedford students from the Martha Briggs Educational Club: awards, eligibility, deadline and what to include."
+description: "Scholarships for New Bedford students from the Martha Briggs Educational Club: the award, who can apply, the deadline and how scholars are chosen."
 nav: scholarships
 ---
 {% comment %}
@@ -34,31 +34,21 @@ nav: scholarships
             <dt style="padding: 12px 16px 12px 0; border-top: 1px solid #D9CDB8; border-bottom: 1px solid #D9CDB8; font-weight: 600">Deadline</dt><dd style="margin: 0; padding: 12px 0; border-top: 1px solid #D9CDB8; border-bottom: 1px solid #D9CDB8"><strong style="color: #7A5C1A">{{ club.scholarships.deadline }}</strong><span class="mx-countdown" data-deadline="{{ club.scholarships.deadline_date }}" hidden></span></dd>
           </dl>
           <div style="display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; justify-content: center">
-            {% include application-button.html label="Download the application (PDF)" %}
+            <a href="apply.html" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; box-sizing: border-box; padding: 14px 24px; background: #4F246E; color: #F7F2E9; text-decoration: none; border-radius: 2px; font-weight: 600; font-size: 17px; line-height: 1.2">How to apply <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
     </section>
 
     <section class="sp-m reveal" style="background: #EDE4D3; padding-top: 80px; padding-bottom: 80px">
-      <div class="wrap g">
-        <div class="s5" style="display: flex; flex-direction: column; gap: 32px">
-          <h2 class="h2" style="margin: 0; font-family: 'Libre Caslon Display', serif; font-weight: 400; line-height: 1.1">What to include</h2>
-          <ul style="margin: 0; padding: 0; list-style: none; border-top: 1px solid #1F1A17">
-            {% for item in club.scholarships.checklist %}
-            <li style="padding: 12px 0; border-bottom: 1px solid #D9CDB8">{{ item }}</li>
-            {% endfor %}
-          </ul>
-        </div>
-        <div class="o2" style="display: flex; flex-direction: column; gap: 32px">
+      <div class="wrap" style="display: flex; flex-direction: column; gap: 32px; max-width: 760px">
           <h2 class="h2" style="margin: 0; font-family: 'Libre Caslon Display', serif; font-weight: 400; line-height: 1.1">How scholars are chosen</h2>
           <ol style="margin: 0; padding: 0; list-style: none; border-top: 1px solid #1F1A17">
             <li style="display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid #D9CDB8"><span style="font-family: 'Libre Caslon Text', serif; font-weight: 400; color: #7A5C1A">1.</span><span>The scholarship committee reviews every application.</span></li>
             <li style="display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid #D9CDB8"><span style="font-family: 'Libre Caslon Text', serif; font-weight: 400; color: #7A5C1A">2.</span><span>Candidates are interviewed by the committee.</span></li>
             <li style="display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid #D9CDB8"><span style="font-family: 'Libre Caslon Text', serif; font-weight: 400; color: #7A5C1A">3.</span><span>Applicants are notified.</span></li>
-            <li style="display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid #D9CDB8"><span style="font-family: 'Libre Caslon Text', serif; font-weight: 400; color: #7A5C1A">4.</span><span>Scholarships are presented at the Student Scholarship Awards.</span></li>
+            <li style="display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid #D9CDB8"><span style="font-family: 'Libre Caslon Text', serif; font-weight: 400; color: #7A5C1A">4.</span><span>Scholarships are presented at the Scholarship Breakfast in June.</span></li>
           </ol>
-        </div>
       </div>
     </section>
 

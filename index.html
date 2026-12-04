@@ -31,36 +31,27 @@ description: "The Martha Briggs Educational Club, Inc. of New Bedford, Massachus
       </div>
     </section>
 
-    <!-- 2 · The seal -->
-    <section class="panel p2" aria-label="The Martha Briggs Educational Club, since 1920" style="position: sticky; top: 0; height: var(--ph); overflow: hidden; background: #4F246E; z-index: 2">
-      <canvas class="mx-motes" aria-hidden="true"></canvas>
-      <div class="p2-in" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 72px; padding: 24px; box-sizing: border-box">
-        <div class="mx-sealwrap">
-          <span class="mx-glow" aria-hidden="true"></span>
-          <svg class="mx-ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="mx-ringpath" d="M100 100 m-92 0 a92 92 0 1 1 184 0 a92 92 0 1 1 -184 0"></path></defs><text><textPath href="#mx-ringpath" textLength="574" lengthAdjust="spacing">THE MARTHA BRIGGS EDUCATIONAL CLUB, INC. ◆ NEW BEDFORD, MASSACHUSETTS ◆ SINCE 1920 ◆</textPath></text></svg>
-          <img class="seal" src="images/club-seal.png" alt="Seal of the Martha Briggs Educational Club, Inc., New Bedford, Mass., 1920" style="width: min(62vh, 78vw); max-width: 620px; height: auto; display: block">
-        </div>
-      </div>
-    </section>
-
     <!-- 3 · Scholarships -->
-    <section id="apply" class="panel p3" style="position: relative; height: var(--ph); overflow: hidden; background: #F7F2E9; z-index: 3; border-top: 1px solid #D9CDB8">
-      <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box">
-        <div class="p3-h" style="display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; max-width: 980px">
-          <span aria-hidden="true" style="display: block; width: 64px; height: 1px; background: #B8892B"></span>
-          <h2 style="margin: 0; font-family: 'Libre Caslon Display', serif; font-weight: 400; font-size: clamp(44px, 7.4vw, 104px); line-height: 1.02; letter-spacing: -0.01em; color: #1F1A17">Scholarships for New&nbsp;Bedford students</h2>
-          <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 32px">
-            <a href="apply.html" style="display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; padding: 14px 28px; background: #4F246E; color: #F7F2E9; text-decoration: none; border-radius: 2px; font-weight: 600; font-size: 17px; line-height: 1.2">Apply</a>
-            <a href="give.html" style="font-weight: 600; font-size: 17px; min-height: 48px; display: inline-flex; align-items: center">Support the fund</a>
-          </div>
-        </div>
+    <section id="apply" class="panel p3 sc" aria-labelledby="sc-h">
+      <span class="sc-glow" aria-hidden="true"></span>
+      <span class="sc-rays" aria-hidden="true"></span>
+      <div class="wrap p3-h sc-in">
+        <span class="sc-rule" aria-hidden="true"></span>
+        <h2 id="sc-h" class="sc-title">Scholarships for New&nbsp;Bedford students</h2>
+        <p class="sc-lead">Since 1920, the club has helped local students take the next step in their education.</p>
+        <p class="sc-due"><span>Applications due</span> <strong>{{ club.scholarships.deadline }}</strong><span class="mx-countdown" data-deadline="{{ club.scholarships.deadline_date }}" hidden></span></p>
+        <nav class="sc-cards" aria-label="Scholarships">
+          <a class="sc-card" href="scholarships.html"><span class="sc-name">The scholarships</span><span class="sc-text">The award, who can apply and how scholars are chosen.</span><span class="sc-go" aria-hidden="true">→</span></a>
+          <a class="sc-card sc-card-main" href="apply.html"><span class="sc-name">How to apply</span><span class="sc-text">Download the application, gather what to include and send it in.</span><span class="sc-go" aria-hidden="true">→</span></a>
+          <a class="sc-card" href="give.html"><span class="sc-name">Support the fund</span><span class="sc-text">Every gift goes to scholarships for local students.</span><span class="sc-go" aria-hidden="true">→</span></a>
+        </nav>
       </div>
     </section>
 
     <!-- 4 · The club in numbers -->
-    <section aria-labelledby="mx-numbers-h" style="position: relative; z-index: 3; background: #3A1A51; color: #F7F2E9; padding-top: 104px; padding-bottom: 112px" class="sp-m">
+    <section aria-labelledby="mx-numbers-h" style="position: relative; z-index: 3; background: #F7F2E9; color: #1F1A17; padding-top: 104px; padding-bottom: 112px" class="sp-m mx-stats-light">
       <div class="wrap" style="display: flex; flex-direction: column; gap: 56px">
-        <h2 id="mx-numbers-h" class="h2" style="margin: 0; font-family: 'Libre Caslon Display', serif; font-weight: 400; line-height: 1.1; color: #F7F2E9">A century of scholarship</h2>
+        <h2 id="mx-numbers-h" class="h2" style="margin: 0; font-family: 'Libre Caslon Display', serif; font-weight: 400; line-height: 1.1; color: #4F246E">A century of scholarship</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 48px 32px">
           <div class="mx-stat" data-tilt data-reveal>
             <span class="mx-statn" data-count="1920" data-from="1838">1920</span>
@@ -79,7 +70,7 @@ description: "The Martha Briggs Educational Club, Inc. of New Bedford, Massachus
     </section>
 
     <!-- 5 · Each year (ribbon) -->
-    <section class="mx-marquee" aria-label="Events each year" style="position: relative; z-index: 3; background: #F7F2E9; border-bottom: 1px solid #D9CDB8; padding: 36px 0">
+    <section class="mx-marquee" aria-label="Events each year" style="position: relative; z-index: 3; background: #EDE4D3; border-top: 1px solid #D9CDB8; padding: 36px 0">
       <div class="mx-mtrack">
         <ul>
           {% for e in club.events.yearly %}<li>{{ e }}</li>{% endfor %}
@@ -89,5 +80,17 @@ description: "The Martha Briggs Educational Club, Inc. of New Bedford, Massachus
         </ul>
       </div>
       <p style="margin: 20px 0 0; text-align: center"><a href="events.html" style="font-weight: 600; font-size: 17px; min-height: 48px; display: inline-flex; align-items: center">All events and activities</a></p>
+    </section>
+
+    <!-- 6 · The seal (closes the page, above the footer) -->
+    <section class="panel seal-end" aria-label="The Martha Briggs Educational Club, since 1920" style="position: relative; height: var(--ph); overflow: hidden; background: #4F246E; z-index: 3">
+      <canvas class="mx-motes" aria-hidden="true"></canvas>
+      <div class="seal-in" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 72px; padding: 24px; box-sizing: border-box">
+        <div class="mx-sealwrap">
+          <span class="mx-glow" aria-hidden="true"></span>
+          <svg class="mx-ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="mx-ringpath" d="M100 100 m-92 0 a92 92 0 1 1 184 0 a92 92 0 1 1 -184 0"></path></defs><text><textPath href="#mx-ringpath" textLength="574" lengthAdjust="spacing">THE MARTHA BRIGGS EDUCATIONAL CLUB, INC. ◆ NEW BEDFORD, MASSACHUSETTS ◆ SINCE 1920 ◆</textPath></text></svg>
+          <img class="seal" src="images/club-seal.png" alt="Seal of the Martha Briggs Educational Club, Inc., New Bedford, Mass., 1920" style="width: min(62vh, 78vw); max-width: 620px; height: auto; display: block">
+        </div>
+      </div>
     </section>
   </main>
